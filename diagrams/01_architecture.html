@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibe Rescue — kiến trúc một lệnh, hai chế độ</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f5f5f5;
+    --paper-2: #ececec;
+    --ink: #2d3142;
+    --muted: #4f5d75;
+    --soft: #5a6580;
+    --rule: rgba(45,49,66,0.12);
+    --accent: #bf4520;
+    --accent-tint: rgba(191,69,32,0.08);
+    --link: #2e5aa8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Geist', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 48px 40px 64px;
+  }
+  .eyebrow {
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--soft);
+    margin: 0 0 12px;
+  }
+  h1 {
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+    font-size: 28px;
+    line-height: 1.2;
+    margin: 0 0 10px;
+  }
+  .lede {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--muted);
+    max-width: 780px;
+    margin: 0 0 32px;
+  }
+  .diagram-container {
+    width: 100%;
+    overflow-x: auto;
+  }
+  svg {
+    width: 100%;
+    min-width: 1280px;
+    display: block;
+  }
+  footer {
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 10px;
+    line-height: 1.6;
+    color: var(--soft);
+  }
+  @media print {
+    .diagram-container { overflow-x: visible; }
+    svg { min-width: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <p class="eyebrow">Vibe Rescue · v0.8-preview</p>
+    <h1>Một lệnh, hai chế độ</h1>
+    <p class="lede">Kiến trúc tổng thể: EXPLORE và CHECK chạy hoàn toàn offline, 0 AI. REPORT / PLAN / REPAIR là các bước AI tùy chọn, và mọi sửa đổi phải qua owner duyệt.</p>
+  </header>
+
+  <div class="diagram-container">
+    <svg role="img" aria-labelledby="vibe-rescue-title vibe-rescue-desc" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg">
+      <title id="vibe-rescue-title">Vibe Rescue — kiến trúc một lệnh, hai chế độ</title>
+      <desc id="vibe-rescue-desc">Sơ đồ kiến trúc Vibe Rescue v0.8-preview: repo mục tiêu chỉ đọc file Git-tracked, CLI ./vr với sáu lệnh con, nhánh EXPLORE và CHECK chạy 0 AI, nhánh AI tùy chọn đi qua cổng an toàn và owner duyệt.</desc>
+
+      <defs>
+        <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/>
+        </marker>
+        <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="#bf4520"/>
+        </marker>
+        <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/>
+        </marker>
+      </defs>
+
+      <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+      <!-- ================= ARROWS (before boxes) ================= -->
+
+      <!-- E1 · Repo mục tiêu → EXPLORE -->
+      <path d="M 216,104 H 624" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+      <!-- E2 · Đội ngũ + ./vr → scripts/vr.py -->
+      <path d="M 216,200 H 248 Q 256,200 256,208 V 324 Q 256,332 264,332 H 312"
+            fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+      <!-- E3 · scripts/vr.py → EXPLORE -->
+      <path d="M 528,300 H 552 Q 560,300 560,292 V 168 Q 560,160 568,160 H 624"
+            fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+      <!-- E4 · EXPLORE → VIBE_RESCUE/ -->
+      <path d="M 888,104 H 984" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+      <!-- E5 · scripts/vr.py → scripts/rescue_voyage.py -->
+      <path d="M 528,352 H 624" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+      <!-- E6 · rescue_voyage.py → PROVE -->
+      <path d="M 700,360 V 444 Q 700,452 692,452 H 528"
+            fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+      <!-- E7 · rescue_voyage.py → AI roles (tùy chọn) -->
+      <path d="M 888,272 H 984" fill="none" stroke="#4f5d75" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+
+      <!-- E8 · AI roles → Cổng an toàn -->
+      <path d="M 1112,360 V 416" fill="none" stroke="#4f5d75" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+
+      <!-- E9 · Cổng an toàn → rescue_voyage.py (kết quả vòng lặp) -->
+      <path d="M 984,440 H 944 Q 936,440 936,432 V 336 Q 936,328 928,328 H 888"
+            fill="none" stroke="#4f5d75" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+
+      <!-- E10 · Cổng an toàn → Repo mục tiêu (owner duyệt) -->
+      <path d="M 1120,508 V 544 Q 1120,552 1112,552 H 72 Q 64,552 64,544 V 456"
+            fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+      <!-- E11 · PROVE → Repo mục tiêu -->
+      <path d="M 312,440 H 216" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+      <!-- ================= ARROW LABELS ================= -->
+
+      <!-- L1 -->
+      <rect x="386" y="86" width="68" height="12" rx="2" fill="#f5f5f5"/>
+      <text x="420" y="95" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">GIT LS-FILES</text>
+
+      <!-- L2 -->
+      <rect x="264" y="254" width="60" height="12" rx="2" fill="#f5f5f5"/>
+      <text x="294" y="263" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">6 LỆNH CON</text>
+
+      <!-- L3 -->
+      <rect x="568" y="218" width="44" height="12" rx="2" fill="#f5f5f5"/>
+      <text x="590" y="227" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">EXPLORE</text>
+
+      <!-- L4 -->
+      <rect x="912" y="86" width="48" height="12" rx="2" fill="#f5f5f5"/>
+      <text x="936" y="95" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">BÀN GIAO</text>
+
+      <!-- L5 -->
+      <rect x="544" y="334" width="64" height="12" rx="2" fill="#f5f5f5"/>
+      <text x="576" y="343" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CHECK · FIX</text>
+
+      <!-- L6 -->
+      <rect x="588" y="434" width="44" height="12" rx="2" fill="#f5f5f5"/>
+      <text x="610" y="443" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">FAN-OUT</text>
+
+      <!-- L7 -->
+      <rect x="905" y="254" width="64" height="12" rx="2" fill="#f5f5f5"/>
+      <text x="937" y="263" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">REVIEW/PLAN</text>
+
+      <!-- L8 -->
+      <rect x="1120" y="382" width="60" height="12" rx="2" fill="#f5f5f5"/>
+      <text x="1150" y="391" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">PLAN_CHECK</text>
+
+      <!-- L9 -->
+      <rect x="892" y="310" width="48" height="12" rx="2" fill="#f5f5f5"/>
+      <text x="916" y="319" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">VÒNG LẶP</text>
+
+      <!-- L10 -->
+      <rect x="560" y="534" width="80" height="12" rx="2" fill="#f5f5f5"/>
+      <text x="600" y="543" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">WORKTREE + TAG</text>
+
+      <!-- L11 -->
+      <rect x="224" y="422" width="80" height="12" rx="2" fill="#f5f5f5"/>
+      <text x="264" y="431" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ĐỌC + BASELINE</text>
+
+      <!-- ================= NODES ================= -->
+
+      <!-- 1 · Repo mục tiêu (Git) -->
+      <rect x="40" y="64" width="176" height="392" rx="6" fill="#f5f5f5"/>
+      <rect x="40" y="64" width="176" height="392" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+      <rect x="48" y="70" width="28" height="12" rx="2" fill="none" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+      <text x="62" y="79" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">REPO</text>
+      <text x="128" y="226" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Repo mục tiêu</text>
+      <text x="128" y="248" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">chỉ đọc git ls-files</text>
+      <text x="128" y="266" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">không chạy code target</text>
+      <text x="128" y="284" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">artifact: VIBE_RESCUE/</text>
+      <text x="128" y="302" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">và .rescue/</text>
+
+      <!-- 2 · Đội ngũ + ./vr -->
+      <rect x="312" y="152" width="216" height="96" rx="6" fill="#f5f5f5"/>
+      <rect x="312" y="152" width="216" height="96" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <rect x="320" y="158" width="28" height="12" rx="2" fill="none" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+      <text x="334" y="167" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CLI</text>
+      <text x="420" y="190" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Đội ngũ + ./vr</text>
+      <text x="420" y="212" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Python ≥3.11 · .venv</text>
+      <text x="420" y="230" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">tree-sitter-lang-pack 0.13</text>
+
+      <!-- 3 · scripts/vr.py -->
+      <rect x="312" y="280" width="216" height="104" rx="6" fill="#f5f5f5"/>
+      <rect x="312" y="280" width="216" height="104" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <rect x="320" y="286" width="28" height="12" rx="2" fill="none" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+      <text x="334" y="295" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CORE</text>
+      <text x="420" y="320" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">scripts/vr.py</text>
+      <text x="420" y="342" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">6 lệnh · state.json</text>
+      <text x="420" y="360" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">START_HERE.md · .venv</text>
+
+      <!-- 4 · PROVE -->
+      <rect x="312" y="416" width="216" height="92" rx="6" fill="#f5f5f5"/>
+      <rect x="312" y="416" width="216" height="92" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <rect x="320" y="422" width="28" height="12" rx="2" fill="none" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+      <text x="334" y="431" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SCAN</text>
+      <text x="420" y="456" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">PROVE</text>
+      <text x="420" y="476" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">fanout · merge_findings</text>
+      <text x="420" y="494" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">tools/manifest.toml</text>
+
+      <!-- 5 · EXPLORE (0 AI) — focal -->
+      <rect x="624" y="64" width="264" height="120" rx="6" fill="#f5f5f5"/>
+      <rect x="624" y="64" width="264" height="120" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1.2"/>
+      <rect x="632" y="70" width="28" height="12" rx="2" fill="none" stroke="rgba(191,69,32,0.40)" stroke-width="0.8"/>
+      <text x="646" y="79" fill="#bf4520" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">0AI</text>
+      <text x="756" y="104" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">EXPLORE (0 AI)</text>
+      <text x="756" y="126" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">logic_atlas · repo_explorer</text>
+      <text x="756" y="144" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">7 ngôn ngữ · manifest.json</text>
+      <text x="756" y="162" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">handoff EN/VI · architecture.html</text>
+
+      <!-- 6 · scripts/rescue_voyage.py -->
+      <rect x="624" y="240" width="264" height="120" rx="6" fill="#f5f5f5"/>
+      <rect x="624" y="240" width="264" height="120" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <rect x="632" y="246" width="28" height="12" rx="2" fill="none" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+      <text x="646" y="255" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">STG</text>
+      <text x="756" y="276" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">scripts/rescue_voyage.py</text>
+      <text x="756" y="298" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">MAP → PROVE → REVIEW</text>
+      <text x="756" y="316" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">→ PLAN → REPAIR → LOCK</text>
+      <text x="756" y="334" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">check=m,prove · fix=+repair</text>
+
+      <!-- 7 · VIBE_RESCUE/ -->
+      <rect x="984" y="64" width="256" height="120" rx="6" fill="#f5f5f5"/>
+      <rect x="984" y="64" width="256" height="120" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+      <rect x="992" y="70" width="28" height="12" rx="2" fill="none" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+      <text x="1006" y="79" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">STORE</text>
+      <text x="1112" y="104" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">VIBE_RESCUE/</text>
+      <text x="1112" y="126" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">START_HERE · handoff EN/VI</text>
+      <text x="1112" y="144" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">architecture.html · atlas/</text>
+      <text x="1112" y="162" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">check/findings.md</text>
+
+      <!-- 8 · AI roles (tùy chọn) -->
+      <rect x="984" y="240" width="256" height="120" rx="6" fill="#f5f5f5"/>
+      <rect x="984" y="240" width="256" height="120" rx="6" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
+      <rect x="992" y="246" width="28" height="12" rx="2" fill="none" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+      <text x="1006" y="255" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">AI</text>
+      <text x="1112" y="276" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">AI roles (tùy chọn)</text>
+      <text x="1112" y="298" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">config.toml: write/verify/audit</text>
+      <text x="1112" y="316" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">agents/*.md · 8 auditor</text>
+      <text x="1112" y="334" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">REVIEW · PLAN · REPAIR</text>
+
+      <!-- 9 · Cổng an toàn — focal -->
+      <rect x="984" y="416" width="256" height="92" rx="6" fill="#f5f5f5"/>
+      <rect x="984" y="416" width="256" height="92" rx="6" fill="rgba(191,69,32,0.05)" stroke="rgba(191,69,32,0.50)" stroke-width="1" stroke-dasharray="4,4"/>
+      <rect x="992" y="422" width="28" height="12" rx="2" fill="none" stroke="rgba(191,69,32,0.40)" stroke-width="0.8"/>
+      <text x="1006" y="431" fill="#bf4520" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">GATE</text>
+      <text x="1112" y="452" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Cổng an toàn</text>
+      <text x="1112" y="472" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">delta_gate · plan_check</text>
+      <text x="1112" y="490" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">rescue_loop · guards</text>
+
+      <!-- ================= GHI CHÚ BẮT BUỘC ================= -->
+
+      <text x="40" y="572" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">GHI CHÚ</text>
+
+      <text x="40" y="592" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">EXPLORE/CHECK không chạy code target, không gọi LLM.</text>
+      <text x="40" y="614" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">Scanner skipped/failed = NOT checked, không phải sạch.</text>
+      <text x="660" y="592" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">AI chỉ viết báo cáo/plan/sửa; một plan = một outcome; im lặng = dừng.</text>
+      <text x="660" y="614" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">Bản bàn giao là bằng chứng có dẫn nguồn, không phải kết luận an toàn.</text>
+
+      <!-- ================= LEGEND ================= -->
+
+      <line x1="40" y1="648" x2="1240" y2="648" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+      <text x="40" y="674" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND</text>
+
+      <rect x="130" y="664" width="12" height="12" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+      <text x="150" y="673" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">FOCAL</text>
+
+      <rect x="310" y="664" width="12" height="12" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <text x="330" y="673" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">SERVICE</text>
+
+      <rect x="490" y="664" width="12" height="12" rx="2" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+      <text x="510" y="673" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">STORE</text>
+
+      <rect x="670" y="664" width="12" height="12" rx="2" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+      <text x="690" y="673" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">EXTERNAL</text>
+
+      <rect x="850" y="664" width="12" height="12" rx="2" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
+      <text x="870" y="673" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">OPTIONAL</text>
+
+      <rect x="1030" y="664" width="12" height="12" rx="2" fill="rgba(191,69,32,0.05)" stroke="rgba(191,69,32,0.50)" stroke-width="1" stroke-dasharray="4,4"/>
+      <text x="1050" y="673" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace">SECURITY</text>
+    </svg>
+  </div>
+
+  <footer>
+    Nguồn đã đọc 2026-11-29: README.md, AGENTS.md, PLAN.md, STATUS.md, config.toml, docs/PIPELINE.md, docs/GUIDE.md, scripts/*.py, tools/manifest.toml, agents/*.md.
+  </footer>
+</div>
+</body>
+</html>

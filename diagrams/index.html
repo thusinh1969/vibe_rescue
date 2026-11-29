@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vibe Rescue — sơ đồ hệ thống</title><style>:root{--paper:#f5f2ec;--card:#fbfaf7;--ink:#2d3142;--muted:#6b6f7b;--line:#d9d4c8;--accent:#bf4520;--ok:#3f6b4f}
+@media (prefers-color-scheme:dark){:root{--paper:#17181c;--card:#1f2127;--ink:#ece9e2;--muted:#9b9fa9;--line:#33363e;--accent:#e0734f;--ok:#7fb08f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Iowan Old Style","Palatino Linotype",Georgia,serif}
+header{max-width:1200px;margin:0 auto;padding:56px 28px 22px}
+.eyebrow{font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+h1{font-size:clamp(30px,4vw,50px);line-height:1.08;margin:0 0 12px;font-weight:600}
+.lede{color:var(--muted);max-width:70ch;margin:0 0 18px}
+.meta{font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+main{max-width:1200px;margin:0 auto;padding:14px 28px 64px;display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{display:block;background:#fff;border-bottom:1px solid var(--line);aspect-ratio:16/9;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.row{display:flex;gap:10px;align-items:center;font:11px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase}
+.badge{color:var(--accent);border:1px solid currentColor;border-radius:999px;padding:4px 9px}
+.ok{color:var(--ok)}.no{color:var(--accent)}
+h2{font-size:21px;line-height:1.25;margin:0;font-weight:600}
+h2 a{color:inherit;text-decoration:none}
+h2 a:hover{text-decoration:underline;text-underline-offset:3px}
+p.desc{color:var(--muted);margin:0;font-size:14.5px}
+.links{margin-top:auto;display:flex;flex-wrap:wrap;gap:14px;padding-top:8px;font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em}
+.links a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:3px}
+.links a:hover{border-color:var(--accent);color:var(--accent)}
+.stamp{font:11px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);margin:0;border-top:1px dashed var(--line);padding-top:10px}
+footer{max-width:1200px;margin:0 auto;padding:0 28px 56px;font:11px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted)}</style></head><body>
+<header><p class="eyebrow">diagram-design · MedLC harness</p><h1>Vibe Rescue — sơ đồ hệ thống</h1>
+<p class="lede">Nguồn: ~/medlc/vibe_rescue · facts từ README/AGENTS/scripts · không có PHI</p>
+<p class="meta">2 sơ đồ · validator PASS 2/2 · kiểu: architecture, data-flow · dựng 2026-11-29</p></header>
+<main><article class="card"><a class="thumb" href="01_architecture.html"><img src="01_architecture.png" alt="" loading="lazy"></a><div class="body">
+<div class="row"><span class="badge">architecture</span><span class="ok">✓ validated</span></div>
+<h2><a href="01_architecture.html">Vibe Rescue — kiến trúc: một lệnh, hai chế độ (0 AI và AI có duyệt)</a></h2>
+<p class="desc">Vẽ kiến trúc tổng thể của Vibe Rescue v0.8-preview (biến repo Git xa lạ thành bản bàn giao có dẫn nguồn), nhãn tiếng Việt, giữ nguyên tên file/lệnh/thư mục.</p>
+<div class="links"><a href="01_architecture.html">HTML</a><a href="01_architecture.png">PNG</a><a href="01_architecture.svg">SVG</a><a href="briefs/01_architecture.md">Brief</a></div>
+<p class="stamp">2 lượt · 530 s · 91k token · deepseek/deepseek-v4.1-flash-1017</p></div></article><article class="card"><a class="thumb" href="02_data_flow.html"><img src="02_data_flow.png" alt="" loading="lazy"></a><div class="body">
+<div class="row"><span class="badge">data-flow</span><span class="ok">✓ validated</span></div>
+<h2><a href="02_data_flow.html">Vibe Rescue — luồng dữ liệu: repo vào → bản đồ/quét → bằng chứng → handoff</a></h2>
+<p class="desc">Vẽ **data-flow** bốn làn, nhãn tiếng Việt, theo đúng thứ tự thời gian: repo Git vào, scan/map, bằng chứng, handoff. Dùng đúng 4 bước và 4 làn dưới đây; không thêm bước/làn.</p>
+<div class="links"><a href="02_data_flow.html">HTML</a><a href="02_data_flow.png">PNG</a><a href="02_data_flow.svg">SVG</a><a href="briefs/02_data_flow.md">Brief</a></div>
+<p class="stamp">2 lượt · 138 s · 53k token · deepseek/deepseek-v4.1-flash-1017</p></div></article></main>
+<footer>Mỗi thẻ: bấm ảnh hoặc tên để mở bản HTML tương tác; PNG/SVG để tải; Brief là nguồn facts đã dùng.
+Validator: <code>self_check.py</code> + <code>verify_geometry.py</code> của skill. Model và token ghi trong <code>*.html.meta.json</code>.</footer>
+</body></html>
